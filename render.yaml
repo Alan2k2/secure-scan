@@ -33,6 +33,20 @@ services:
       - key: SMTP_USE_TLS
         value: "true"
 
+  - type: web
+    name: securescan-frontend
+    runtime: static
+    rootDir: securescan-frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://securescan-backend-0oq8.onrender.com/api/v1
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
 databases:
   - name: securescan-db
     plan: free
