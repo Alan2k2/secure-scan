@@ -36,13 +36,15 @@ class Settings(BaseSettings):
     vault_token: str = "securescan-dev-root-token"
     vault_mount_point: str = "secret"
 
-    # SMTP Email Delivery for MFA OTP
+    # SMTP & HTTPS Email API Delivery for MFA OTP (Render Free blocks SMTP; use Brevo/Resend HTTPS)
     smtp_host: str = ""
     smtp_port: int = 587
     smtp_username: str = ""
     smtp_password: str = ""
     smtp_from_email: str = "no-reply@securescan.local"
     smtp_use_tls: bool = True
+    brevo_api_key: str = ""
+    resend_api_key: str = ""
 
     @property
     def cors_origin_list(self) -> list[str]:
